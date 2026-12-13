@@ -1,0 +1,170 @@
+import { useEffect, useRef } from "react";
+import permitHtml from "./permit.html?raw";
+
+export const PERMIT_PATH = /\/view-permit-letter|\/permit-letter/i;
+const STORE = "fwp.lodgements";
+
+type Lodgement = {
+  name: string;
+  passport: string;
+  permit: string;
+  type: string;
+  status: string;
+  validity: string;
+  conditions?: string;
+  reference?: string;
+  dob?: string;
+  nationality?: string;
+  issued?: string;
+  employer?: string;
+  role?: string;
+  kind?: string;
+};
+
+function readRecords(): Lodgement[] {
+  try {
+    const raw = localStorage.getItem(STORE);
+    const list = raw ? (JSON.parse(raw) as Lodgement[]) : [];
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
+  }
+}
+
+const norm = (v: string) => v.trim().toUpperCase().replace(/\s+/g, "");
+
+function codeFor(r: Lodgement) {
+  let h = 0;
+  const s = `${norm(r.passport)}|${norm(r.permit)}|${r.validity}`;
+  for (let i = 0; i < s.length; i += 1) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return `FWP-${h.toString(36).toUpperCase().slice(0, 6)}-${r.passport.slice(-3).toUpperCase()}`;
+}
+
+export default function PermitPage() {
+  const root = useRef<HTMLDivElement>(null);
+  const hitRef = useRef<Lodgement | null>(null);
+  const recordsRef = useRef<Lodgement[]>([]);
+
+  useEffect(() => {
+    document.documentElement.classList.add("__variable_fc6e6e");
+    const el = root.current;
+    fetch("/records.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        const list = (j?.records ?? []) as Lodgement[];
+        if (list.length) recordsRef.current = [...list, ...recordsRef.current];
+      })
+      .catch(() => {});
+    if (!el) return;
+    const $ = <T extends HTMLElement>(id: string) => el.querySelector<T>(`#${id}`);
+    const form = $<HTMLFormElement>("pv-form");
+    const passport = $<HTMLInputElement>("pv-passport");
+    const permit = $<HTMLInputElement>("pv-permit");
+    const hint = $<HTMLParagraphElement>("pv-hint");
+    const letterBtn = $<HTMLButtonElement>("pv-letter-btn");
+    const wrap = $<HTMLElement>("pv-letter-wrap");
+
+    const set = (id: string, v: string) => {
+      const node = $<HTMLElement>(id);
+      if (node) node.textContent = v;
+    };
+
+    const paint = (r: Lodgement | null) => {
+      set("pv-status", r ? r.status : "--");
+      set("pv-validity", r ? r.validity : "--");
+      set("pv-name", r ? r.name : "--");
+      set("pv-permit-type", r ? `${r.permit} / ${r.type}` : "-- / --");
+      set("pv-passport-out", r ? r.passport : "--");
+      if (letterBtn) letterBtn.disabled = !r;
+      if (wrap) wrap.hidden = !r;
+      if (!r) return;
+      set("pl-ref", codeFor(r));
+      set("pl-name", r.name);
+      set("pl-passport", r.passport);
+      set("pl-permit", r.permit);
+      set("pl-type", r.type);
+      set("pl-status", r.status);
+      set("pl-validity", r.validity);
+      set("pl-conditions", r.conditions || "Standard permit conditions apply");
+      set("pl-code", codeFor(r));
+      set("pl-issued", r.issued || r.lodged || "--");
+      set("pl-printed", new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }));
+      set("pl-nationality", r.nationality || "--");
+      set("pl-dob", r.dob || "--");
+      set("pl-reference", r.reference && r.reference !== r.permit ? `/ ${r.reference}` : "");
+      set("pl-role", r.role || "REQUIRED - CLIENT/ISSUER MUST PROVIDE");
+      set("pl-employer", r.employer || "REQUIRED - CLIENT/ISSUER MUST PROVIDE");
+      set("pl-kind", r.kind || "Work Permit");
+    };
+
+    const cleanups: Array<() => void> = [];
+    const clears = Array.from(el.querySelectorAll<HTMLButtonElement>(".pv-clear"));
+    clears.forEach((btn) => {
+      const target = el.querySelector<HTMLInputElement>(`#${btn.dataset["for"]}`);
+      const run = () => {
+        if (!target) return;
+        target.value = "";
+        target.focus();
+      };
+      btn.addEventListener("click", run);
+      cleanups.push(() => btn.removeEventListener("click", run));
+    });
+
+    const onSubmit = (e: Event) => {
+      e.preventDefault();
+      const p = passport?.value.trim() || "";
+      const perm = permit?.value.trim() || "";
+      if (!p || !perm) {
+        if (hint) {
+          hint.textContent = "Passport No and Permit / Application No are both required.";
+          hint.style.color = "#b45309";
+        }
+        return;
+      }
+      const pool = [...recordsRef.current, ...readRecords()];
+      const found =
+        pool.find(
+          (r) =>
+            norm(r.passport) === norm(p) &&
+            (norm(r.permit) === norm(perm) || norm(r.reference ?? "") === norm(perm)),
+        ) || null;
+      hitRef.current = found;
+      paint(found);
+      if (hint) {
+        hint.style.color = found ? "#047857" : "#b45309";
+        hint.textContent = found
+          ? `Matched our lodgement record for ${found.name}. Government status is confirmed on the official portal.`
+          : "No lodgement with that passport and permit number. Verify directly on the official ImmiHub portal.";
+      }
+    };
+
+    const onLetter = () => wrap?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const onPrint = () => window.print();
+    const onCopy = () => {
+      const btn = $<HTMLButtonElement>("pv-copy");
+      const cur = hitRef.current;
+      if (!cur) return;
+      navigator.clipboard?.writeText(codeFor(cur));
+      if (btn) {
+        btn.textContent = "Copied";
+        window.setTimeout(() => {
+          btn.textContent = "Copy reference";
+        }, 1400);
+      }
+    };
+
+    form?.addEventListener("submit", onSubmit);
+    letterBtn?.addEventListener("click", onLetter);
+    $<HTMLButtonElement>("pv-print")?.addEventListener("click", onPrint);
+    $<HTMLButtonElement>("pv-copy")?.addEventListener("click", onCopy);
+    return () => {
+      cleanups.forEach((fn) => fn());
+      form?.removeEventListener("submit", onSubmit);
+      letterBtn?.removeEventListener("click", onLetter);
+      $<HTMLButtonElement>("pv-print")?.removeEventListener("click", onPrint);
+      $<HTMLButtonElement>("pv-copy")?.removeEventListener("click", onCopy);
+    };
+  }, []);
+
+  return <div ref={root} dangerouslySetInnerHTML={{ __html: permitHtml }} />;
+}

@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/view-permit-letter", "destination": "/index.html" },
+    { "source": "/permit-letter", "destination": "/index.html" }
+  ]
+}

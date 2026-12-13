@@ -1,0 +1,95 @@
+<div class="pv-page">
+  <div class="pv-top">
+    <div class="pv-brand"><img src="./uploads/Coat_of_arms_of_Fiji.svg_.png" alt="Ministry of Immigration logo" class="pv-crest"><span class="pv-div"></span><span class="pv-brand-title">Ministry of Immigration - Fiji</span></div>
+  </div>
+  <div class="pv-banner">
+    <h1 class="pv-banner-title">Permit / Exemption / PIUplift Validation</h1>
+    <p class="pv-banner-sub">Please provide your Passport Number and Permit/Exemption/Application No to verify.</p>
+  </div>
+  <div class="pv-main">
+    <div class="pv-grid">
+      <div class="pv-card pv-form-card">
+        <form id="pv-form" novalidate>
+          <div class="pv-group">
+            <label class="pv-label" for="pv-passport">Passport No <span class="pv-req">*</span></label>
+            <div class="pv-input-wrap">
+              <input id="pv-passport" class="pv-input" type="text" autocomplete="off" inputmode="text">
+              <button type="button" class="pv-clear" data-for="pv-passport" aria-label="Clear passport number">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="pv-group pv-group-gap">
+            <label class="pv-label" for="pv-permit">Permit / Exemption / Application No <span class="pv-req">*</span></label>
+            <div class="pv-input-wrap">
+              <input id="pv-permit" class="pv-input" type="text" autocomplete="off" inputmode="text">
+              <button type="button" class="pv-clear" data-for="pv-permit" aria-label="Clear permit number">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="pv-btn-box"><button type="submit" class="pv-verify">Verify</button></div>
+          <p class="pv-hint" id="pv-hint">Checked against this office's lodgement records. Government status is confirmed only on the official ImmiHub portal.</p>
+        </form>
+      </div>
+      <div class="pv-card pv-details-card">
+        <div class="pv-details-head"><span>Primary Applicant Details</span></div>
+        <div class="pv-details-body">
+          <div class="pv-pill-grid">
+            <div class="pv-pill"><div class="pv-pill-label">STATUS</div><div class="pv-pill-value"><span id="pv-status">--</span></div></div>
+            <div class="pv-pill"><div class="pv-pill-label">VALIDITY DATE</div><div class="pv-pill-value"><span id="pv-validity">--</span></div></div>
+          </div>
+          <div class="pv-rows">
+            <div class="pv-row"><span class="pv-row-label">Applicant Name :</span><span class="pv-row-value" id="pv-name">--</span></div>
+            <div class="pv-row"><span class="pv-row-label">Permit No / Permit Type :</span><span class="pv-row-value" id="pv-permit-type">-- / --</span></div>
+            <div class="pv-row"><span class="pv-row-label">Passport No :</span><span class="pv-row-value" id="pv-passport-out">--</span></div>
+          </div>
+          <p class="pv-small pv-official-link">Official check: <a href="https://immihub.immigration.gov.fj/FIDPortal/view-permit-letter" target="_blank" rel="noopener">immihub.immigration.gov.fj</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <section class="pv-wrap pv-letter-wrap" id="pv-letter-wrap" hidden>
+    <article class="pv-letter pv-official" id="pv-letter">
+      <div class="pl-crest">
+        <img src="./uploads/Coat_of_arms_of_Fiji.svg_.png" alt="Coat of arms of Fiji" />
+        <p class="pl-ministry">MINISTRY OF IMMIGRATION</p>
+      </div>
+      <p class="pl-issued">Issued Date: <span id="pl-issued">--</span></p>
+      <p class="pl-dear">Dear Applicant</p>
+      <p class="pl-lead">The Ministry Of Immigration is pleased to advise that your application for <b id="pl-kind">Work Permit</b> has been approved.</p>
+      <table class="pl-grid pl-grid-4">
+        <thead><tr><th>Name</th><th>Nationality</th><th>D.O.B</th><th>Passport No</th></tr></thead>
+        <tbody><tr><td id="pl-name">--</td><td id="pl-nationality">--</td><td id="pl-dob">--</td><td id="pl-passport">--</td></tr></tbody>
+      </table>
+      <table class="pl-grid pl-grid-3">
+        <thead><tr><th>Permit No / Reference No</th><th>Permit Type</th><th>Validity Period</th></tr></thead>
+        <tbody><tr><td><span id="pl-permit">--</span> <span id="pl-reference"></span></td><td id="pl-type">--</td><td id="pl-validity">--</td></tr></tbody>
+      </table>
+      <table class="pl-grid pl-grid-2">
+        <thead><tr><th>Employed as</th><th>Organization</th></tr></thead>
+        <tbody><tr><td id="pl-role">--</td><td id="pl-employer">--</td></tr></tbody>
+      </table>
+      <p class="pl-note">No further extension will be granted after this approval.</p>
+      <p class="pl-note">For Further inquiries please contact the Ministry <a href="mailto:imm-permits_visa@govnet.gov.fj">imm-permits_visa@govnet.gov.fj</a> or visit the website <a href="https://www.immigration.gov.fj">www.immigration.gov.fj</a></p>
+      <p class="pl-print">PRINT THIS DOCUMENT WHEN TRAVELING</p>
+      <p class="pl-authority">This notification grants the issuance of permit under the authority of :</p>
+      <div class="pl-stamprow">
+        <div class="pv-seal"><span>OFFICIAL SEAL</span><b>REQUIRED - CLIENT/ISSUER MUST PROVIDE</b></div>
+        <div class="pl-validate">
+          <span>Scan to validate the permit</span>
+          <a id="pl-validate-link" href="https://immihub.immigration.gov.fj/FIDPortal/view-permit-letter">Validate permit: immihub.immigration.gov.fj</a>
+          <em>Office reference <b id="pl-code">--</b></em>
+        </div>
+      </div>
+      <p class="pl-printed">Printed Date: <span id="pl-printed">--</span></p>
+      <div class="pl-foot">
+        <p>This is an electronically generated document and does not require a manual signature or seal.</p>
+        <p>P.O. Box 2224, Government Building, Suva, Republic of Fiji</p>
+        <p>Phone: 3312622 | Fax: 3301653 | Email: immigration@govnet.gov.fj | Web: www.immigration.gov.fj</p>
+        <p class="pv-small">Reproduced by Fiji Work Permit Online from the lodgement on file. Immigration status is granted only by the Fiji Ministry of Immigration - confirm at immihub.immigration.gov.fj.</p>
+      </div>
+    </article>
+    <div class="pv-letter-actions"><button class="pv-solid" id="pv-print" type="button">Print / Save as PDF</button><button class="pv-ghost" id="pv-copy" type="button">Copy reference</button></div>
+  </section>
+</div>
