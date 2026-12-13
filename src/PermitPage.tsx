@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import permitHtml from "./permit.html?raw";
+import "./official-portal.css";
 
 export const PERMIT_PATH = /\/view-permit-letter|\/permit-letter/i;
 const STORE = "fwp.lodgements";
@@ -60,7 +61,9 @@ export default function PermitPage() {
     const form = $<HTMLFormElement>("pv-form");
     const passport = $<HTMLInputElement>("pv-passport");
     const permit = $<HTMLInputElement>("pv-permit");
-    const hint = $<HTMLParagraphElement>("pv-hint");
+    const hint = $<HTMLSpanElement>("pv-hint");
+    const noRecord = $<HTMLElement>("pv-no-record");
+    const letterBtnWrap = $<HTMLElement>("pv-letter-btn-wrap");
     const letterBtn = $<HTMLButtonElement>("pv-letter-btn");
     const wrap = $<HTMLElement>("pv-letter-wrap");
 
@@ -75,7 +78,12 @@ export default function PermitPage() {
       set("pv-name", r ? r.name : "--");
       set("pv-permit-type", r ? `${r.permit} / ${r.type}` : "-- / --");
       set("pv-passport-out", r ? r.passport : "--");
+      const statusEl = $<HTMLElement>("pv-status");
+      const validityEl = $<HTMLElement>("pv-validity");
+      if (statusEl) statusEl.classList.toggle("empty-value", !r);
+      if (validityEl) validityEl.classList.toggle("empty-value", !r);
       if (letterBtn) letterBtn.disabled = !r;
+      if (letterBtnWrap) letterBtnWrap.hidden = !r;
       if (wrap) wrap.hidden = !r;
       if (!r) return;
       set("pl-ref", codeFor(r));
@@ -115,10 +123,9 @@ export default function PermitPage() {
       const p = passport?.value.trim() || "";
       const perm = permit?.value.trim() || "";
       if (!p || !perm) {
-        if (hint) {
-          hint.textContent = "Passport No and Permit / Application No are both required.";
-          hint.style.color = "#b45309";
-        }
+        paint(null);
+        if (noRecord) noRecord.hidden = false;
+        if (hint) hint.textContent = "Passport No and Permit / Application No are both required.";
         return;
       }
       const pool = [...recordsRef.current, ...readRecords()];
@@ -130,11 +137,11 @@ export default function PermitPage() {
         ) || null;
       hitRef.current = found;
       paint(found);
+      if (noRecord) noRecord.hidden = !!found;
       if (hint) {
-        hint.style.color = found ? "#047857" : "#b45309";
         hint.textContent = found
           ? `Matched our lodgement record for ${found.name}. Government status is confirmed on the official portal.`
-          : "No lodgement with that passport and permit number. Verify directly on the official ImmiHub portal.";
+          : "No record found for that Passport No and Permit / Application No. Verify directly on the official ImmiHub portal.";
       }
     };
 
