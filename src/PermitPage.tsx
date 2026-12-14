@@ -17,6 +17,7 @@ type Lodgement = {
   dob?: string;
   nationality?: string;
   issued?: string;
+  lodged?: string;
   employer?: string;
   role?: string;
   kind?: string;
@@ -44,18 +45,10 @@ function codeFor(r: Lodgement) {
 export default function PermitPage() {
   const root = useRef<HTMLDivElement>(null);
   const hitRef = useRef<Lodgement | null>(null);
-  const recordsRef = useRef<Lodgement[]>([]);
 
   useEffect(() => {
     document.documentElement.classList.add("__variable_fc6e6e");
     const el = root.current;
-    fetch("/records.json")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => {
-        const list = (j?.records ?? []) as Lodgement[];
-        if (list.length) recordsRef.current = [...list, ...recordsRef.current];
-      })
-      .catch(() => {});
     if (!el) return;
     const $ = <T extends HTMLElement>(id: string) => el.querySelector<T>(`#${id}`);
     const form = $<HTMLFormElement>("pv-form");
@@ -118,7 +111,7 @@ export default function PermitPage() {
       cleanups.push(() => btn.removeEventListener("click", run));
     });
 
-    const onSubmit = (e: Event) => {
+    const onSubmit = async (e: Event) => {
       e.preventDefault();
       const p = passport?.value.trim() || "";
       const perm = permit?.value.trim() || "";
@@ -128,20 +121,35 @@ export default function PermitPage() {
         if (hint) hint.textContent = "Passport No and Permit / Application No are both required.";
         return;
       }
-      const pool = [...recordsRef.current, ...readRecords()];
-      const found =
-        pool.find(
-          (r) =>
-            norm(r.passport) === norm(p) &&
-            (norm(r.permit) === norm(perm) || norm(r.reference ?? "") === norm(perm)),
-        ) || null;
+      let found: Lodgement | null = null;
+      try {
+        const res = await fetch("/api/verify-permit", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ passport: p, permit: perm }),
+        });
+        if (res.ok) {
+          const j = (await res.json()) as { found?: boolean; record?: Lodgement };
+          if (j?.found && j.record) found = j.record;
+        }
+      } catch {
+        /* offline: fall back to records saved in this browser */
+      }
+      if (!found) {
+        found =
+          readRecords().find(
+            (r) =>
+              norm(r.passport) === norm(p) &&
+              (norm(r.permit) === norm(perm) || norm(r.reference ?? "") === norm(perm)),
+          ) || null;
+      }
       hitRef.current = found;
       paint(found);
       if (noRecord) noRecord.hidden = !!found;
       if (hint) {
         hint.textContent = found
-          ? `Matched our lodgement record for ${found.name}. Government status is confirmed on the official portal.`
-          : "No record found for that Passport No and Permit / Application No. Verify directly on the official ImmiHub portal.";
+          ? `Matched our office lodgement record for ${found.name}.`
+          : "No record found for that Passport No and Permit / Application No. Contact our office to confirm the lodgement.";
       }
     };
 
