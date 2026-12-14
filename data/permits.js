@@ -33,6 +33,17 @@ const permits = [
     employer: "To be confirmed by Ministry of Immigration, Fiji",
     conditions: "Employer and position to be confirmed by the Ministry of Immigration, Fiji",
   },
+  {
+    passport: "A00784768",
+    permit: "PWDS2666830",
+    name: "MD ABU SAEID",
+    status: "APPROVED",
+    validity: "15 Dec 2026 - 15 Dec 2029",
+    issued: "15 Dec 2026",
+    lodged: "2026-12-15",
+    type: "",
+    kind: "Work Permit",
+  },
 ];
 
 export default permits;

@@ -69,11 +69,17 @@ export default function PermitPage() {
       set("pv-status", r ? r.status : "--");
       set("pv-validity", r ? r.validity : "--");
       set("pv-name", r ? r.name : "--");
-      set("pv-permit-type", r ? `${r.permit} / ${r.type}` : "-- / --");
+      set("pv-permit-type", r ? (r.type ? `${r.permit} / ${r.type}` : r.permit) : "-- / --");
       set("pv-passport-out", r ? r.passport : "--");
       const statusEl = $<HTMLElement>("pv-status");
       const validityEl = $<HTMLElement>("pv-validity");
       if (statusEl) statusEl.classList.toggle("empty-value", !r);
+      const pill = $<HTMLElement>("pv-status-pill");
+      if (pill) {
+        const st = (r?.status || "").toUpperCase();
+        pill.classList.toggle("valid-pill", !!r && /APPROVED|ACTIVE|VALID|GRANTED/.test(st));
+        pill.classList.toggle("expired-pill", !!r && /EXPIRED|REFUSED|DECLINED|CANCELLED/.test(st));
+      }
       if (validityEl) validityEl.classList.toggle("empty-value", !r);
       if (letterBtn) letterBtn.disabled = !r;
       if (letterBtnWrap) letterBtnWrap.hidden = !r;
