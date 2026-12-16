@@ -65,8 +65,10 @@ export default function PermitPage() {
       if (node) node.textContent = v;
     };
 
+    const titleCase = (v: string) => v.charAt(0).toUpperCase() + v.slice(1).toLowerCase();
+
     const paint = (r: Lodgement | null) => {
-      set("pv-status", r ? r.status : "--");
+      set("pv-status", r ? titleCase(r.status) : "--");
       set("pv-validity", r ? r.validity : "--");
       set("pv-name", r ? r.name : "--");
       set("pv-permit-type", r ? (r.type ? `${r.permit} / ${r.type}` : r.permit) : "-- / --");
@@ -75,10 +77,17 @@ export default function PermitPage() {
       const validityEl = $<HTMLElement>("pv-validity");
       if (statusEl) statusEl.classList.toggle("empty-value", !r);
       const pill = $<HTMLElement>("pv-status-pill");
+      const validityPill = $<HTMLElement>("pv-validity-pill");
+      const icon = el.querySelector<SVGElement>("#pv-status-icon");
       if (pill) {
         const st = (r?.status || "").toUpperCase();
-        pill.classList.toggle("valid-pill", !!r && /APPROVED|ACTIVE|VALID|GRANTED/.test(st));
-        pill.classList.toggle("expired-pill", !!r && /EXPIRED|REFUSED|DECLINED|CANCELLED/.test(st));
+        const ok = !!r && /APPROVED|ACTIVE|VALID|GRANTED/.test(st);
+        const bad = !!r && /EXPIRED|REFUSED|DECLINED|CANCELLED/.test(st);
+        pill.classList.toggle("valid-pill", ok);
+        pill.classList.toggle("expired-pill", bad);
+        validityPill?.classList.toggle("valid-pill", ok);
+        validityPill?.classList.toggle("expired-pill", bad);
+        if (icon) icon.style.display = ok ? "" : "none";
       }
       if (validityEl) validityEl.classList.toggle("empty-value", !r);
       if (letterBtn) letterBtn.disabled = !r;

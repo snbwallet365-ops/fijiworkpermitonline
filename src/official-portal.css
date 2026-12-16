@@ -219,3 +219,6 @@
 .qr-portal .info-pill-box   .pill-label{margin-bottom:0}
 .qr-portal .detail-row{padding:10px 0}
 .qr-portal .detail-row   .detail-label,.qr-portal .detail-row   .detail-value{font-size:13px}}
+.qr-portal .info-pill-box .pill-value{gap:6px}
+.qr-portal .info-pill-box .badge-icon{width:18px;height:18px;flex-shrink:0;color:#15803d}
+.qr-portal .info-pill-box .validity-dates{color:#166534}

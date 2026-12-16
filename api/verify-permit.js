@@ -23,9 +23,9 @@ export default async function handler(req, res) {
     res.status(400).json({ found: false, error: "missing_fields" });
     return;
   }
-  const hit = PERMITS.find(
-    (r) => norm(r.passport) === passport && (norm(r.permit) === permit || norm(r.reference) === permit),
-  );
+  const codes = (r) => [r.permit, r.reference, ...(Array.isArray(r.permits) ? r.permits : [])].filter(Boolean).map(norm);
+  const hit = PERMITS.find((r) => norm(r.passport) === passport && codes(r).includes(permit));
+  const matched = hit ? [hit.permit, hit.reference, ...(Array.isArray(hit.permits) ? hit.permits : [])].filter(Boolean).find((c) => norm(c) === permit) : null;
   if (!hit) {
     res.status(200).json({ found: false });
     return;
@@ -34,7 +34,7 @@ export default async function handler(req, res) {
     found: true,
     record: {
       passport: hit.passport,
-      permit: hit.permit,
+      permit: matched || hit.permit,
       reference: hit.reference,
       name: hit.name,
       nationality: hit.nationality,
