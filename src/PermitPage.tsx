@@ -184,6 +184,16 @@ export default function PermitPage() {
     };
 
     form?.addEventListener("submit", onSubmit);
+
+    // QR deep link: /view-permit-letter?passport=...&permit=... verifies automatically
+    const qs = new URLSearchParams(window.location.search);
+    const qp = qs.get("passport");
+    const qm = qs.get("permit");
+    if (qp && qm && passport && permit) {
+      passport.value = qp;
+      permit.value = qm;
+      window.setTimeout(() => form?.requestSubmit(), 60);
+    }
     letterBtn?.addEventListener("click", onLetter);
     $<HTMLButtonElement>("pv-print")?.addEventListener("click", onPrint);
     $<HTMLButtonElement>("pv-copy")?.addEventListener("click", onCopy);

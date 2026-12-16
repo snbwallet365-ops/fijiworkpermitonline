@@ -19,8 +19,8 @@ const permits = [
   },
   {
     passport: "A18813881",
-    permit: "FWP-2026-118427",
-    permits: ["FWP-2026-118427", "PWDS2618475", "PWDS6500173"],
+    permit: "PWDS2618475",
+    permits: ["PWDS2618475", "PWDS6500173", "FWP-2026-118427"],
     reference: "FWP-2026-118427",
     name: "MD SHAHIN EMARN",
     nationality: "Bangladesh",
@@ -31,9 +31,9 @@ const permits = [
     validity: "15 Dec 2026 - 15 Dec 2029",
     issued: "15 Dec 2026",
     lodged: "2026-12-09",
-    role: "To be confirmed by Ministry of Immigration, Fiji",
-    employer: "To be confirmed by Ministry of Immigration, Fiji",
-    conditions: "Employer and position to be confirmed by the Ministry of Immigration, Fiji",
+    role: "Factory Worker",
+    employer: "Atlantic & Pacific Packaging Company Limited",
+    conditions: "No further extension will be granted after this approval.",
   },
   {
     passport: "A00784768",
