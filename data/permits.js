@@ -44,7 +44,7 @@ const permits = [
     validity: "15 Dec 2026 - 15 Dec 2029",
     issued: "15 Dec 2026",
     lodged: "2026-12-15",
-    type: "",
+    type: "Work Permit",
     kind: "Work Permit",
   },
 ];
