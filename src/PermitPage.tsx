@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import permitHtml from "./permit.html?raw";
 import "./official-portal.css";
 
-export const PERMIT_PATH = /\/view-permit-letter|\/permit-letter/i;
+export const PERMIT_PATH = /\/FIDPortal\/view-permit-letter|\/view-permit-letter|\/permit-letter/i;
 const STORE = "fwp.lodgements";
 
 type Lodgement = {

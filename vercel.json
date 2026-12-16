@@ -1,6 +1,24 @@
 {
   "rewrites": [
-    { "source": "/view-permit-letter", "destination": "/index.html" },
-    { "source": "/permit-letter", "destination": "/index.html" }
+    {
+      "source": "/fidportal/view-permit-letter",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/FIDPortal",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/FIDPortal/view-permit-letter",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/view-permit-letter",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/permit-letter",
+      "destination": "/index.html"
+    }
   ]
 }
