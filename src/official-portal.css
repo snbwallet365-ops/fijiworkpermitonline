@@ -222,3 +222,7 @@
 .qr-portal .info-pill-box .pill-value{gap:6px}
 .qr-portal .info-pill-box .badge-icon{width:18px;height:18px;flex-shrink:0;color:#15803d}
 .qr-portal .info-pill-box .validity-dates{color:#166534}
+
+.qr-portal .info-pill-box .pill-value{font-weight:700;color:#0f172a}
+.qr-portal .info-pill-box .pill-value span{font-weight:700}
+.qr-portal .info-pill-box.valid-pill .pill-value{color:#15803d}
