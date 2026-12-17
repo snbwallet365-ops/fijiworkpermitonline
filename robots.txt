@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /FIDPortal/
+Disallow: /view-permit-letter
+Disallow: /permit-letter
+Allow: /
