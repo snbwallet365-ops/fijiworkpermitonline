@@ -114,5 +114,45 @@ Error generating stack: `+e.message+`
   </head>
   <body>
     <div id="root"></div>
-  </body>
+  <script id="pv-verify-shim">
+/* Offline verification for static hosting: records stay encrypted, the key is derived
+   from the passport + permit pair the visitor already knows. No plaintext PII ships. */
+(function(){
+  var P = {"v":1,"kdf":120000,"e":[{"h":"af53f68d6060ab32e76295b8ad2d2c80","iv":"H70wNwjpSwNiS/Ad","ct":"3O3WeXvhswkJ9OIf46Y30lFenHsGPKcdyKrws24TxD9UzFYHlmIa/gtyuscE8SV8BPSLZe/Ab0DykhYfp1RrQslAoLTygku2oEaO0lpn9nYkMWX/7HPXIYe+Ln6PUWMTn0MzcegdQ0My4aorcER2YwOsPJDTu5Zlclzzi87NM8m5T5gKYCCQ9zRYO+EWYvDtXfeFVSyiZtxxNHx4gGZdJn/sdB9cPxPuMCjk2lyJ1fY3OV0Cz8q5sC7xuUT2iQoFPxtUDeGASK9c+G6xtPPUalD8P/6l0g8+tTsLKPKryt/cemkMqCVi7D5mSggExz1VzLgxZFCPmEPTI9d7PgUDadqEG3hcgVLc4A87bLNNhbOsccaJojgtfK+cQZgH2QkfKogC5SrYwACA2IrdCg/hags92EagR5i+zw17u9Q7FOsgu6cyg7v2gdyrxBayTchLbFSM7pDuDwNDDhrVla8VMBK3sYudAighdKubQ9H1wo9lHuIDoCzYup2/P6RpHIzJTQVz43rvhJa0qXOth450+wnu9UQrxXZKDV9dC4A1fPUFi9JiK7jYJiPEWIzWo4QDvMUNxtPki6vWcWLKcjGnucmtN4Ct7EuvO1SIuU099xmSHZYy5cX8Mc+P7Iqjrtde2yY="},{"h":"b5991c0894fdbe9c354ab8f9999e8363","iv":"8gCsQ4hkwnQDixXd","ct":"ipM14kOk/OaNVbICqG36UuGQxhbrtflyiuR3IP2018IPPvOarle246X7M2/ksBe7JVsrXA/nPrpT/56KHgN2MdZ7MU98SJgK4x1qXdaxgx4Oc3j0/tax6uPNcCEy5F8/+JQN6Up0oNgpaiyGlDGTmDSr/sW/20YLVmWk5x1pDHAOJWyL+ozovlBJYr/GJOBwxE3l0QiMdCQGh53Evl3eSrxOvBPUAgPolnln5hx1HNi6WCwJBBaO7hPqGa6LiWvwY4z7La2cmNVzZCDbF+hvpTC26BCyie7zTfbwJdFzlkHkTqODKAOsMCvK9naz23KHbQhhWWFPYiGoU7kl5RHbh7PBfoHHGCZWNdTfss5ZX44KgO5kdgrS1kJ1lQQ9wYv5yUJbNCJSVh8IeYNKDAJPnQ4xHwf5o9gFB1/apE0J7SYwXkowEALdlfBfjxmEuTd6gUmknZ3Ys95EjO1mfN53PQ/D54Ai8Qcsg8M5hMJRfamn+R2ElnGC9qospqqH7abUqcUqKr6iy9Pe27SWwUIElqt0H6ERntw6kvscyZHJjCZGrsd044UVhthU8MZcg26BBaQnYrwQJfzKdouk/c3Lpj6ZkSzhF4nNkmSxiTeZL+pxHKwjU7E01j3pNd+NpYb044Zx"},{"h":"e12f8869e41be1145bae0a02c3bfd287","iv":"4d8hud0gdn337ugD","ct":"SDMGepAu8UeyzXElpDaUSFTrCT/WHf1YLTPQtZeT/sdxJrERdJqMqSWAex8F+aNWdO03NEL6eIqj1zW078HJL5bP8ZqPg0osbt8fobTZv7cHOvjU2qRAzKIfimXX2Q7TpMP44eP1B+X/TLWSv9+rfD1HK8AxUR/hmY3jSH+tuKFBiPz1ybXVy+scOgh5/47yhgWHeVYyzMoNjbvcopPVF7qlmFg4eVO2KmUgxVCuudJWcLpK8iD4UbW5iRUScTmk5elCFBIOYc1Hv5dPRyun8nmMgXwXhnzORTIdmQFzTCPEbOdTd8ow9k/3G9/6b4bBP88UJccD+83EL+sumNOcS0d2v71YDHNpiYjIIC8owXmbCAWV6E7wwt+nriNzQfWDqVQlZCUA4VjG+dDsnm8Gvp3aGmbuhcpP46YLYpfT6yEJeb0vjzAzQUizFVGSVF/q8lOJDVZXwqrXXccRDcKEADPCA7qZ2ypU/87u7CDjLiB60Fl/lNykg+jowI8RlS3+AVzMQrQDsnDnYRTdgiNQK3WXLKH73Rq8lwzL1M4Ig3rXwLhq/hEMWkuWaLYiy1AJJWbnXCljKUspkkTY2wsn3cAs4DTDTE3uLjwmJIoD9KAwQaoR3rs8+KcWU9vA4MicpUeW0JMpst3UcXjIcCZORzoeqpG+xcGw9Wxuv0qSnGhpkqxTIJyvXVCj4/yTE1Uxd1EBsGjuQF04tFweTlsEaZASlMzkwjn4fKQ="},{"h":"b9a0dc55fb88c61e93983b49913d9b70","iv":"99DRKD0ok5Q7Ln7/","ct":"K9Evtkramu7gKIrIIuwp9HTgdwjldD9n+GVNRpHN/R2oEqrX/PouvuAd8rxQrwcUmqXHS/UKISgf87T/+ezSM1hR07f/ZpdjtPIdymeO1A9U/gHv82UQeYsr3BtBRF8lu8y2fYKpScmmRS8YRpTWPffD/d7MZmuSGR/Yi/n0/ZENign1/3igybdS45IJp1ed2tXwWBIeQB7rd48GDAtuEfWvHuxtC9GMadIp1ypNuC3Xy0lToVSXI4C0RTxexCUyFXLu+SDYRhBbaOTF8uzLou0He+5nrAeQ8Zdm5Qyt+NYVG2b5n0SXiLyrP3YYKYvopO+6Ppi0MVzFoad62NN7iltG5arGedW1O9IqduZh33QBLRsVLFDhlO/Xs0igiETaM41wjNg13nlN612v2gBfSqQCH9ylnEB6SQ8TNPBNogl78V3sEdqrx656Q+01uYnzNa5GCRVE2/mbGROlLNt2WrpTDIlVEkNFDKdGChQzCCXU5eHKowTnoczszA2TOz7A3s4HNMUQc9p+BVnOnknyreUaAFpPY8DcaHu0n53Hl06j7hSZh69UtIRlQg6DGZZ3oSIh4nUhQsmALRnPbmM2ZKv0hmGyIKeEwQkYyEDtrWK/DROmfRL7APH2UYAExsGOu5JF4BUn8+B6zN/UTFBaVeDukwXLnU4oBv8N7FcpY/l/evBH8A7mczLm/H0q6+cIcHA77pN0mFs2AMIyXbKj/2Bb4LaXE5+YI6wSvsbs"},{"h":"e12f8869e41be1145bae0a02c3bfd287","iv":"dK5kguAiWmP72ePr","ct":"ZguHO5GWI4dSdf68l2RXYvqN28Pp1V6O5YlYE8QYMcdkJKxWRtrT/PcMV4ONOLTLZZQ3rrvd0Wbf0CuRKukD5ZZrmURLdg0GPkTIpgu0JkJqjXV70QSWXKOzQDcbMK6tYKvVjQ8/QlcPbTWkKPJvISfVN68O8rJUOmQ370xExlMlchwI54hpIy6KWkdaPPIzLaYJxnAFLKIBOSuxAGYxTEWb14+ez0Bg/TuzCgo5Mbug4ozw7loAEVdtacnC0/M8UsQKYly9Ad5Wzp1XpCusWe6gyr2TKFdLOrcLF1OnyKPZcLNRpjQV9jg9dhh5OWA4v80scvpgK6g83MOi069mc2S4biNTo/keY6aLMAWOOXlOM7u9StbfI47x++prwp6sLV9J72Ju6n75/PTu7xusNT3Q+a55/AfdNN2QGPgUQ5dJpbisbspwCWL1wcAA7DCRHU4DfgaUqRvWyQdV199Yf9FIDtZfUqRhesNay6lfR+Cow2yjbSpqAavAchUqrN8CdntYi6AaPbtcuGOg7LwEAHhsuAbTTUCrdDMX6YuNw8qvphNRZ9w86Sxt9vibVNAWsu5jgb/rVN5vR+wSUoKvAVDFGtV9vlF/v32UStuzGNu8mLDG7tt8nqePcFdOkuWyUhsvH74ewutuZ3bh8BzbnsWZ2Usq1lZwR2xv826YWG+QXDyGnXJnDDsvfHB9ydOIPa70ba4LDlo7reIn7SnNpoz/F5JIRKrwq98="},{"h":"72ad2d86d22d9ae12969cdcd176fdf89","iv":"VFErWaKiPANkbTZe","ct":"S4ivFTzyV3uh7EgM2XNoqf4S2mdMCx06WaAaJ4qB8uuqBaUP8rV9lhxIupC2cDbRWZv+2gi6c9b8G8JNC6O7bh5hJvzY8RhXDp7ZP5v8l0hTg9ZCZv7poqkaz0f0ICtYGNBB3pvntgs38zoB8oOLi5HQWoJQGC+bqwiTRDOP+stzWoEEYgAu/XpRCLSqDNwxCV5Hgh3eONZmuiiNqKMUYO9MWIHRDS/tQYBKWLW0HBY+vbVpYuOLqWOM/P8+ubI3FBvh5fBhCmEWb4Jw8WXi9ArFUr7FYsdFqB08K1L86m0B75QxMNmbyCU6dOBPZQcedcVKvvEl4koiTxkMCKyp45tMOQRiMLiVcEK+DinxYJBFuPCwFSysiBtdQ6+N8pdCeHgzY8Ud8L+FfyzvJbeC9XnAMY+gqSDqrSPlw8smPqw3NjCP5CIqXh8dqNvdKYki8UxoJZQI7g+2FtA+zUZMwMTCNrz5JUfolFqN8Aip2YhzLUrnlYrAgGbJe+dHm8tli0BIqIMkgwlsZUb1C9/7Y0u+V0J98ThxvI5OS9S1zSXFGibV8cwg8OBtXRyzn23uraNPgbtdEffF2MDzAc3ypjuwwq9WbFCWkrz8Nu+ybyy2pMuey+eWVy9pIyHOhJMKh6OqwaadN6rr/xvhJ11t6COYrFXG7Er7lSzFQXnREauwgiBvyDd0uwrbzi6hvCY+/tiBSchGXNnSqMndKoN4YQzl0t0ofuu10w4="},{"h":"b9a0dc55fb88c61e93983b49913d9b70","iv":"sX1aU0lTF+ZR4pCX","ct":"Ou9C4WBS8OKeGGGAJqYfbXrv/qoEf6dtXBPI0y+iN09Bysgav3kI7LOpdxS+wzWVJctxrzvN/9Xa/PsfbVvXEJt8q+AxBFetJn4OIIu+5qbfheV/B2Su5akxA8aP5ze4FCFFlqaZ745FARRrI4JiV+85+gGlCn02p3+xauvwsFYlVCODGfBRpBcLoir7NrbWNMhRYW4M4IcM1TTtb9m7+Kf4UBnlllqIT1QSliUSXXJ6D1ZI3qphibWfj1wQmRQrfDDxB92AwmpSTH31kj9BWk+sxuh0qeb12y6zcTJYyRz5GlXRpBdJJvSP1q9LOlb2ty/+H8OiA5QqEznIhUMAxZMYyMGbP5L9IqNIrao/rn3jGbBCdv3AlaH9ZfhKE+5OtMz48FG1+LkRJMu6IPA4gJYIdmPuH8ssTUmiHqnkybvKI8rwXgwUW1/R3E69kbOPApHLNjTAnlUBAaZDWMon6dttJZpEmBZgv1DQLhM09THi0ZXrLvAFK7gjIWjug14uRZo5KLeOt+/3lbzzr3P9zf7bYL0/ZiUn/QMM+cSxyc4hP/hO/Qh+dFbjB4bFxMimizlwBlraFCT+TJgNOL3BMFPWaiWLQhfcbTGv6FMySTIiXXKrbUuEBH1wujYEzoYNMGqp40toepaOGBhdrqr+gZZN3rCD0HVLxUSqN9B1JbP0hOM+CoUjg02VJwl9JyklFd80aBhXPmrggVwKOfRox+uzaOZSNtQev3d9DV5c"},{"h":"ab1e4e825bae241e54129d8c8da201aa","iv":"3iO/Yd1NC88zqjwn","ct":"owc+qy73uDj8hqP6s3O0ornBLspripTwr8T0jlpooKT1fDbrAr1pkOkQMTckYKfU1IIhWPUpwAIA3+5CzbfbOJyLg88vHDh+fsyKY7q1NUAN/RTa1Gw8KaUpwOk8BoYJUwgtZeBEsffWbASRVZHRRf2qrXUbDNsT38VgfFl34nDx/ZteJwIGqDFRICU3vKMduXDHOPjNdwOs+QFC3lxKRZQMTB8mFGMBRfRb4DczMVtprKoo0K+7JLOxrfa8Ta4Wal1MJ+CE034QjlOEjUzlnqFkQYxsBtFYgE1L+q/0tVXaTqzBp63uBBaUcX1mGQ6YQXAz0uNONp+/wbGlAy+Tf5riXNi1U4ZaF+Spxc1G3CJSKUA="}]};
+  var enc = new TextEncoder();
+  function norm(v){return String(v||"").trim().toUpperCase().replace(/[^A-Z0-9]/g,"");}
+  function hex(buf){return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,"0");}).join("");}
+  function b64(s){var bin=atob(s),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a;}
+  async function lookup(passport, permit){
+    var pw = norm(passport)+"|"+norm(permit);
+    var h = hex(await crypto.subtle.digest("SHA-256", enc.encode(pw))).slice(0,32);
+    var hit = P.e.find(function(x){return x.h===h;});
+    if(!hit) return null;
+    var base = await crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveKey"]);
+    var key = await crypto.subtle.deriveKey({name:"PBKDF2", salt:await crypto.subtle.digest("SHA-256", enc.encode(pw)), iterations:P.kdf, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+    var salt = new Uint8Array(await crypto.subtle.digest("SHA-256", enc.encode(pw))).slice(0,16);
+    var key2 = await crypto.subtle.deriveKey({name:"PBKDF2", salt:salt, iterations:P.kdf, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+    try {
+      var plain = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(hit.iv)}, key2, b64(hit.ct));
+      return JSON.parse(new TextDecoder().decode(plain));
+    } catch(e){ return null; }
+  }
+  var realFetch = window.fetch.bind(window);
+  window.fetch = function(input, init){
+    var url = typeof input === "string" ? input : (input && input.url) || "";
+    if (url.indexOf("/api/verify-permit") !== -1 && init && init.body){
+      var body = {};
+      try { body = JSON.parse(init.body); } catch(e){}
+      return lookup(body.passport, body.permit).then(function(rec){
+        var out = rec ? {found:true, record:rec} : {found:false};
+        return new Response(JSON.stringify(out), {status:200, headers:{"content-type":"application/json"}});
+      }).catch(function(){
+        return new Response(JSON.stringify({found:false}), {status:200, headers:{"content-type":"application/json"}});
+      });
+    }
+    return realFetch(input, init);
+  };
+})();
+</script>
+</body>
 </html>
